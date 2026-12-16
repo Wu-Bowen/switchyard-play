@@ -2,6 +2,7 @@
 export const levels = [
   {
     id: 'first-light', revision: 1, name: 'First Light', subtitle: 'Learn the panel', tutorial: true,
+    briefing: 'Goal: deliver train 01 to Platform 1 and train 02 to Platform 2. Set A for each train’s destination, then depart. Keep A set until the train passes it.',
     nodes: { W: [13, 30], A: [49, 30], P: [86, 13], Q: [86, 47] },
     entries: { W: { to: 'A', label: 'West gate', key: 'q' } },
     exits: { P: { label: 'Platform 1', color: 'mint' }, Q: { label: 'Platform 2', color: 'amber' } },
