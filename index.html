@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101918">
+  <meta name="description" content="Throw switches and time departures in a railway signal-box puzzle.">
+  <title>Switchyard | Rail Dispatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101918'/%3E%3Cpath d='M5 22h12l10-12M17 22h10' fill='none' stroke='%237df0ba' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Switchyard home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 22h12l10-12M17 22h10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="22" r="3" fill="currentColor"/></svg>
+        <span>SWITCHYARD <small>RAIL DISPATCH</small></span>
+      </a>
+      <nav id="yards" aria-label="Campaign yards"></nav>
+    </header>
+
+    <section class="mission" aria-labelledby="yard-name">
+      <p class="eyebrow" id="yard-number"></p>
+      <h1 id="yard-name"></h1>
+      <p id="briefing"></p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel board-panel" aria-label="Track diagram and switches">
+        <div class="panel-heading"><span><i class="lamp"></i> LIVE TRACK DIAGRAM</span><span id="clock">00:00.0</span></div>
+        <div class="board" id="board">
+          <svg id="tracks" viewBox="0 0 100 60" aria-hidden="true"></svg>
+          <div id="points"></div>
+        </div>
+        <div class="legend"><span><b class="legend-line active"></b> Set route</span><span><b class="legend-line"></b> Track</span><span><b class="legend-square"></b> Train</span></div>
+      </section>
+
+      <section class="panel dispatch" aria-labelledby="dispatch-title">
+        <div class="panel-heading"><span id="dispatch-title">DEPARTURES</span><span id="score"></span></div>
+        <div id="gates"></div>
+        <div id="cue" class="cue" role="status"></div>
+        <button id="recover" class="primary" type="button" hidden></button>
+      </section>
+    </div>
+
+    <footer class="toolbar" aria-label="Run controls">
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="rewind">Rewind <kbd>R</kbd></button>
+      <button type="button" id="restart">Restart</button>
+      <span class="spacer"></span>
+      <button type="button" id="save">Export replay</button>
+      <button type="button" id="load">Load replay</button>
+      <input type="file" id="replay-file" accept=".json,application/json" hidden>
+      <p id="notice" role="status" hidden></p>
+    </footer>
+    <noscript>Switchyard needs JavaScript to run the signal board.</noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
